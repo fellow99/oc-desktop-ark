@@ -63,7 +63,7 @@ cmd //c "D:\\oh-workspace\\command-line-tools\\bin\\hvigorw.bat assembleHap \
 AppScope/     应用级配置（bundleName / 版本 / 图标 / 显示名）
 entry/        主模块：ArkTS 宿主（EntryAbility / pages / app / common / host）+ 资源
 payload/      Node 侧启动脚本（opencode-server.js + lib/*）
-patches/      上游幂等补丁（v2.5.1；v2.2.5 / v2.1.2 / v2.0.26 目录为历史锚点）
+patches/      上游幂等补丁（v2.5.1；v2.4.1 / v2.2.5 / v2.1.2 / v2.0.26 目录为历史锚点）
 scripts/      构建与门禁流水线
 specs/        规格体系（项目级 + 14 个模块）
 docs/         工程规划（唯一权威）
