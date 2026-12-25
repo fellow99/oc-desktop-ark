@@ -1,6 +1,6 @@
-# patches/v2.4.1 — oc-desktop-ark 上游幂等补丁
+# patches/v2.5.1 — oc-desktop-ark 上游幂等补丁
 
-基线：opencode **v2.4.1**（tag `v2.4.1` / 提交 `6f0514052a` / 分支 `Branch_v2.4.1`）。
+基线：opencode **v2.5.1**（tag `v2.5.1` / 提交 `d98c6c183c` / 分支 `Branch_v2.5.1`）。
 与 `oc-desktop-hos` / `oc-desktop-android` 共用同一套补丁语义（node 目标除外，见 0001）。
 
 | 补丁 | 落点 | 作用 | 为什么上游不能直接接受 | v2.4.1 迁移 |
@@ -30,3 +30,8 @@
 - 载荷：`collect-plugins` + `collect-opencode --apply` → 902 文件 / 73.1 MB；photon 锚点**恰 1 处**注入成功。
 - 门禁：`smoke-node24`（`--allow-version-drift`，host v24.7.0 vs 目标 v24.2.0）全绿：
   `/api/info` 200、`/` 200、SSE `server.connected`、无凭据 401。
+
+## v2.4.1 → v2.5.1 迁移记录（需求 011-version-2.5.1，2026-12-25）
+
+上游漂移 **1214 提交 / 5870 文件**。`git apply --check` 实测：3/3 补丁干净通过，原样迁移；
+无重生成、无重做。
