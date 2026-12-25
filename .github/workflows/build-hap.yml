@@ -35,6 +35,16 @@ jobs:
       - name: Checkout oc-desktop-ark
         uses: actions/checkout@v4
 
+      - name: 检出上游 opencode（锁定基线 d98c6c183c / Branch_v2.5.1）
+        uses: actions/checkout@v4
+        with:
+          repository: anomalyco/opencode
+          ref: d98c6c183c72d0f9aa66108721b2a27c04936df2
+          path: upstream-opencode
+          # 必须完整对象集：apply-patches 的 `rev-parse --short`（auto 长度）基线守卫
+          # 依赖与本机一致的 abbrev 长度；shallow 对象集会缩短长度导致误杀。
+          fetch-depth: 0
+
       # ── 工具链 ──────────────────────────────────────────────────────────────
       - name: Node 24（脚本执行）
         uses: actions/setup-node@v4
@@ -86,16 +96,16 @@ jobs:
 
       # ── 流水线 ──────────────────────────────────────────────────────────────
       - name: ① apply-patches（基线守卫 + 补丁 3/3 幂等应用）
-        run: node scripts/apply-patches.mjs
+        run: node scripts/apply-patches.mjs --repo "${{ github.workspace }}/upstream-opencode"
 
       - name: ② build-opencode（node24 bundle）
-        run: OPENCODE_NODE_TARGET=node24 node scripts/build-opencode.mjs
+        run: OPENCODE_DIR="${{ github.workspace }}/upstream-opencode" OPENCODE_NODE_TARGET=node24 node scripts/build-opencode.mjs
 
       - name: ③ collect-plugins（git 插件物化 + 断言）
         run: node scripts/collect-plugins.mjs
 
       - name: ④ collect-opencode --apply（tar.gz + 清单 → resfile）
-        run: node scripts/collect-opencode.mjs --apply
+        run: OPENCODE_DIR="${{ github.workspace }}/upstream-opencode" node scripts/collect-opencode.mjs --apply
 
       # ── hvigor（未签名）────────────────────────────────────────────────────
       - name: ⑤ hvigorw assembleHap（SIGN_MODE 未给材料 ⇒ 未签名）
